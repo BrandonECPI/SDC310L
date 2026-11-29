@@ -70,3 +70,16 @@ footer {
     background: #2c2c54;
     color: white;
 }
+
+.inline-form button {
+    background: #474787;
+    color: white;
+    border: none;
+    padding: 6px 12px;
+    margin-right: 5px;
+    cursor: pointer;
+}
+
+.inline-form button:hover {
+    background: #2c2c54;
+}
