@@ -1,32 +1,4 @@
-<?php
-require 'db_connect.php';
-
-// Handle checkout
-if ($_SERVER['REQUEST_METHOD'] === 'POST' && $_POST['action'] === 'checkout') {
-    $db->exec("UPDATE cart SET quantity = 0");
-    header('Location: index.php');
-    exit;
-}
-
-// Load items with a quantity of 1 or more
-$query = "SELECT p.product_id, p.product_name, p.product_cost, c.quantity
-          FROM products p
-          JOIN cart c ON p.product_id = c.product_id
-          WHERE c.quantity >= 1
-          ORDER BY p.product_id";
-$items = $db->query($query)->fetchAll(PDO::FETCH_ASSOC);
-
-// Calculate totals
-$subtotal = 0;
-foreach ($items as $item) {
-    $subtotal += $item['product_cost'] * $item['quantity'];
-}
-$tax = $subtotal * 0.05;
-$shipping = $subtotal * 0.10;
-$orderTotal = $subtotal + $tax + $shipping;
-
-include 'header.php';
-?>
+<?php include 'view/header.php'; ?>
 
 <h2>Shopping Cart</h2>
 
@@ -64,8 +36,8 @@ include 'header.php';
 
 <a class="button" href="index.php">Continue Shopping</a>
 
-<form method="post" class="inline-form" style="display:inline;">
+<form method="post" action="index.php" class="inline-form" style="display:inline;">
     <button type="submit" name="action" value="checkout">Check Out</button>
 </form>
 
-<?php include 'footer.php'; ?>
+<?php include 'view/footer.php'; ?>

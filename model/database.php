@@ -1,4 +1,5 @@
 <?php
+// Connects to the online_store database
 $host = 'localhost';
 $dbname = 'online_store';
 $username = 'root';

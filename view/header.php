@@ -10,7 +10,7 @@
     <h1>Retro Game Shop</h1>
     <nav>
         <a href="index.php">Catalog</a>
-        <a href="cart.php">Cart</a>
+        <a href="index.php?action=view_cart">Cart</a>
     </nav>
 </header>
 <main>
