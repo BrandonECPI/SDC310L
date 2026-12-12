@@ -1,41 +1,69 @@
+/* Page */
 body {
     font-family: Arial, sans-serif;
     margin: 0;
-    background: #f4f4f4;
+    background: #f4f4f8;
+    color: #333;
 }
 
+main {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 30px 20px;
+}
+
+h2 {
+    color: #2c2c54;
+    border-bottom: 3px solid #ffc107;
+    padding-bottom: 8px;
+}
+
+/* Header */
 header {
     background: #2c2c54;
     color: white;
-    padding: 15px 30px;
+    padding: 15px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
 }
 
 header h1 {
     margin: 0;
+    font-size: 28px;
+    letter-spacing: 1px;
 }
 
 nav a {
     color: white;
-    margin-right: 15px;
+    margin-left: 20px;
     text-decoration: none;
+    font-weight: bold;
+    padding: 6px 12px;
+    border-radius: 4px;
 }
 
-main {
-    padding: 20px 30px;
+nav a:hover {
+    background: #474787;
 }
 
+/* Tables */
 table {
     width: 100%;
     border-collapse: collapse;
     background: white;
-    margin-bottom: 20px;
+    margin-bottom: 25px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+    border-radius: 6px;
+    overflow: hidden;
 }
 
 th,
 td {
-    border: 1px solid #ccc;
-    padding: 10px;
+    padding: 12px 15px;
     text-align: left;
+    border-bottom: 1px solid #e0e0e0;
 }
 
 th {
@@ -43,43 +71,50 @@ th {
     color: white;
 }
 
-.notice {
-    background: #fff3cd;
-    padding: 10px;
-    border-left: 5px solid #ffc107;
+tr:hover td {
+    background: #f0f0fa;
 }
 
-.totals {
-    background: white;
-    padding: 10px 20px;
-    margin-bottom: 20px;
-}
-
-.button {
+/* Buttons */
+.button,
+.inline-form button {
     display: inline-block;
     background: #474787;
     color: white;
-    padding: 10px 15px;
-    text-decoration: none;
-    margin-right: 10px;
-}
-
-footer {
-    text-align: center;
-    padding: 15px;
-    background: #2c2c54;
-    color: white;
-}
-
-.inline-form button {
-    background: #474787;
-    color: white;
     border: none;
-    padding: 6px 12px;
-    margin-right: 5px;
+    padding: 8px 16px;
+    margin-right: 8px;
+    border-radius: 4px;
+    text-decoration: none;
+    font-size: 14px;
     cursor: pointer;
 }
 
+.button:hover,
 .inline-form button:hover {
     background: #2c2c54;
+}
+
+/* Cart totals */
+.totals {
+    background: white;
+    width: 320px;
+    margin-left: auto;
+    margin-bottom: 25px;
+    padding: 15px 20px;
+    border-radius: 6px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+.totals p {
+    margin: 8px 0;
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    padding: 20px;
+    background: #2c2c54;
+    color: white;
+    margin-top: 40px;
 }
